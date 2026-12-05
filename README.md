@@ -30,7 +30,7 @@ A browser extension that redesigns The Pirate Bay in its own colours: parchment,
 To update, unzip the new version over the old folder and click the ↻ reload button on the extension.
 
 ### Firefox
-Download the `.xpi` from [Releases](../../releases) and open it in Firefox.
+Coming soon.
 
 ## Privacy
 
