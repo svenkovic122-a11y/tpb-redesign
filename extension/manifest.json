@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "TPB Redesign",
+  "version": "2.5.0",
+  "description": "The Pirate Bay, cleaned up in its own colours: clean titles, smart filters, readable descriptions, porn hidden unless you pick it, no ads.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://thepiratebay.org/*"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "js": [
+        "tpbx-theme.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://thepiratebay.org/*"
+      ],
+      "js": [
+        "favicon.js",
+        "tpbx.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

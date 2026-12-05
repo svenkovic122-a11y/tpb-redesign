@@ -1,0 +1,546 @@
+/* TPB Redesign v2.1 — the classic Pirate Bay palette (parchment, tan, saddle brown), cleaned up.
+   Light = parchment. Dark (follows system) = dark wood with copper. Works with tpbx.js (titles, filters, descriptions). */
+:root {
+  --bg: #f1e9de;
+  --surface: #fbf7f1;
+  --surface-2: #f4ebdf;
+  --border: #e3d5c4;
+  --border-strong: #cfb79e;
+  --text: #2b2018;
+  --muted: #7f6956;
+  --accent: #8b5a33;          /* saddle brown, from the logo */
+  --accent-hover: #6f4523;
+  --accent-soft: #efdfcb;
+  --on-accent: #fff8ef;
+  --head-bg: #d8c2ad;         /* the original TPB table-header tan */
+  --head-text: #4a3322;
+  --good: #4c7a26;
+  --bar: #2a1f17;             /* top bar is dark wood in both themes */
+  --bar-text: #f3e7d7;
+  --bar-muted: #c2a98f;
+  --bar-field: #3a2c21;
+  --bar-border: #4b392b;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ef' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  --icon-search-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f6956' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  /* masks (colour comes from background-color) */
+  --mask-magnet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M5 3h4v8a3 3 0 0 0 6 0V3h4v8a7 7 0 0 1-14 0z'/%3E%3Cpath d='M5 7.5h4M15 7.5h4'/%3E%3C/svg%3E");
+  --mask-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' fill-rule='evenodd' d='M12 1.8l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.1zM10.6 15.8l6.3-6.3-1.4-1.4-4.9 4.9-2.3-2.3-1.4 1.4z'/%3E%3C/svg%3E");
+  --mask-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
+}
+/* dark theme: switched on by the toggle (tpbx-theme.js sets data-tx-theme) */
+:root[data-tx-theme=dark] {
+  color-scheme: dark;
+    --bg: #15100c;
+    --surface: #1d1611;
+    --surface-2: #261d16;
+    --border: #33271e;
+    --border-strong: #4a3a2c;
+    --text: #efe3d3;
+    --muted: #a28b76;
+    --accent: #cf9560;        /* copper */
+    --accent-hover: #e0a974;
+    --accent-soft: #35261a;
+    --on-accent: #1d140d;
+    --head-bg: #2a2018;
+    --head-text: #c9b39d;
+    --good: #a3c76f;
+    --bar: #0e0a07;
+    --bar-text: #efe3d3;
+    --bar-muted: #a28b76;
+    --bar-field: #1d1611;
+    --bar-border: #31251b;
+    --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d140d' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    --icon-search-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a28b76' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- base ---------- */
+html { color-scheme: light; background: var(--bg) !important; scrollbar-color: var(--border-strong) var(--bg); }
+html body {
+  background: var(--bg) !important; color: var(--text) !important;
+  margin: 0 !important; width: auto !important; max-width: none !important; /* site pins body#browse to 1240px */
+  font: 14.5px/1.5 var(--sans) !important; -webkit-font-smoothing: antialiased;
+}
+html body :is(label, a, span, div, li, dt, dd, h1, h2, h3, h4, p, input, select, button, strong, b, optgroup, option, summary) { font-family: inherit !important; }
+html body ::selection { background: var(--accent); color: var(--on-accent); }
+html body a { color: var(--accent) !important; text-decoration: none !important; border: 0 !important; }
+html body a:hover { color: var(--accent-hover) !important; }
+html body :is(input, select, button, a, label, summary):focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+html body input[type=checkbox] { accent-color: var(--accent); }
+html body select :is(option, optgroup) { background: var(--surface); color: var(--text); }
+
+/* ---------- clutter ---------- */
+html body :is(.adblock, .ad120, .ad728, .ad468, .ad234, #ad-bottom, #ad-top) { display: none !important; }
+html body a[target="_NEW"] { display: none !important; }     /* every ad / "download anonymously" VPN redirect */
+html body footer { display: none !important; }
+html body main > b:has(#jscrwarn, #jscrwarn2) { display: none !important; }
+/* the site's own quick filters are replaced by tpbx.js (hidden up front so they never flash) */
+html body .browse .col-center:has(> ol#torrents) > :is(#flist, label) { display: none !important; }
+html body .browse .col-center:has(> ol#torrents) { font-size: 0 !important; }   /* the loose "Quick Filters:" text */
+html body .browse .col-center:has(> ol#torrents) > * { font-size: 14.5px; }
+html body ol#torrents .item-icons > img { display: none !important; }               /* status skulls → badge next to the name */
+
+/* ---------- generic controls ---------- */
+html body :is(input[type=search], input[type=text], select) {
+  background: var(--surface) !important; color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important; border-radius: 6px !important;
+  padding: 8px 12px !important; height: auto !important; text-align: left !important; box-shadow: none !important;
+  font-size: 14px !important; transition: border-color .15s, box-shadow .15s;
+}
+html body :is(input[type=search], input[type=text]):focus { outline: none !important; border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft) !important; }
+html body :is(input, textarea)::placeholder { color: var(--muted); opacity: .9; }
+html body input[type=submit] {
+  background: var(--accent) !important; color: var(--on-accent) !important; border: 1px solid var(--accent) !important;
+  border-radius: 6px !important; padding: 9px 20px !important; height: auto !important;
+  font-size: 14px !important; font-weight: 600 !important; cursor: pointer; transition: background .15s, border-color .15s;
+}
+html body input[type=submit]:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; }
+
+/* ================================================================
+   TOP BAR (every page except home)
+   ================================================================ */
+html body header.row:has(form) {
+  display: flex !important; flex-direction: row !important; align-items: center; gap: 10px;
+  position: sticky; top: 0; z-index: 50; margin: 0 !important;
+  padding: 9px max(20px, calc((100% - 1180px) / 2)) !important;
+  background: var(--bar) !important; border-bottom: 1px solid var(--bar-border) !important;
+}
+html body header.row:has(form) > :not(.col-center, #logo) { display: none !important; }
+html body header.row:has(form) > #logo { display: block !important; flex: none; margin: 0 !important; padding: 0 !important; }
+html body header.row:has(form) > #logo a { display: block; }
+/* logo JPGs are on white: invert + "screen" makes the white vanish and leaves a tan ship */
+html body header.row:has(form) > #logo img {
+  display: block; height: 36px; width: auto; border: 0; border-radius: 0;
+  filter: invert(1) hue-rotate(180deg) sepia(.45) saturate(1.3) brightness(1.05); mix-blend-mode: screen;
+}
+html body header.row:has(form) > .col-center {
+  display: flex !important; align-items: center; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap;
+  margin: 0 !important; padding: 0 !important; background: transparent !important; text-align: left !important;
+}
+html body header.row:has(form) > .col-center > nav { display: contents !important; font-size: 0 !important; }
+html body header.row:has(form) > .col-center > nav > a {
+  order: 3; flex: none; font-size: 0 !important; padding: 7px 11px !important; border-radius: 5px; white-space: nowrap; transition: background .15s;
+}
+html body header.row:has(form) > .col-center > nav > a::before { font-size: 14px; font-weight: 500; color: var(--bar-muted); transition: color .15s; }
+html body header.row:has(form) > .col-center > nav > a:hover { background: rgba(255, 240, 220, .07) !important; }
+html body header.row:has(form) > .col-center > nav > a:hover::before { color: var(--bar-text); }
+html body header.row:has(form) > .col-center > nav > a:nth-of-type(2)::before { content: "Browse"; }
+html body header.row:has(form) > .col-center > nav > a:nth-of-type(3)::before { content: "Recent"; }
+html body header.row:has(form) > .col-center > nav > a:nth-of-type(4)::before { content: "Top 100"; }
+html body header.row:has(form) > .col-center > nav > a:first-of-type { order: 0; padding: 0 !important; margin: 0 22px 0 0; }
+html body header.row:has(form) > .col-center > nav > a:first-of-type:hover { background: none !important; }
+html body header.row:has(form) > .col-center > nav > a:first-of-type::before { content: "The Pirate Bay"; font: 700 19px/1 var(--serif); letter-spacing: -.01em; color: var(--bar-text); }
+html body header.row:has(form) > .col-center > form {
+  order: 1; flex: 1 1 auto; min-width: 0; max-width: 600px; margin: 0 auto 0 0 !important; padding: 3px !important;
+  display: flex !important; align-items: center;
+  background: var(--bar-field); border: 1px solid var(--bar-border); border-radius: 7px; transition: border-color .15s, box-shadow .15s;
+}
+html body header.row:has(form) > .col-center > form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+html body header.row:has(form) > .col-center > form > :is(input#search, select) { border: 0 !important; background: transparent !important; box-shadow: none !important; margin: 0 !important; color: var(--bar-text) !important; }
+html body header.row:has(form) > .col-center > form > input#search { order: 1; flex: 1; min-width: 0; width: auto !important; padding: 7px 11px !important; }
+html body header.row:has(form) > .col-center > form > input#search::placeholder { color: var(--bar-muted); }
+html body header.row:has(form) > .col-center > form > select {
+  order: 2; flex: none; width: auto !important; max-width: 130px; padding: 7px 10px !important; cursor: pointer;
+  border-left: 1px solid var(--bar-border) !important; border-radius: 0 !important; color: var(--bar-muted) !important; font-size: 13.5px !important;
+}
+html body header.row:has(form) > .col-center > form > select :is(option, optgroup) { background: var(--bar-field); color: var(--bar-text); }
+html body header.row:has(form) > .col-center > form > input[type=submit] {
+  order: 3; flex: none; width: 32px; height: 32px !important; padding: 0 !important; margin: 0 0 0 4px !important;
+  font-size: 0 !important; color: transparent !important; border-radius: 5px !important;
+  background: var(--accent) var(--icon-search) center / 16px no-repeat !important;
+}
+html body header.row:has(form) > .col-center > form > input[type=submit]:hover { background-color: var(--accent-hover) !important; }
+
+/* ================================================================
+   HOME — no card, just the ship and the search
+   ================================================================ */
+html body#home { display: flex !important; flex-direction: column; align-items: center; min-height: 100vh; padding: 9vh 16px 40px; box-sizing: border-box; }
+html body#home > header { display: block !important; background: transparent !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+html body#home header nav { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0 !important; }
+html body#home header nav > section > img { display: block; height: 150px; width: auto !important; margin: 0 auto; border: 0; mix-blend-mode: multiply; }
+html[data-tx-theme=dark] body#home header nav > section > img { filter: invert(1) hue-rotate(180deg) sepia(.45) saturate(1.3) brightness(1.05); mix-blend-mode: screen; }
+html body#home header nav > section:has(> a) { display: flex; justify-content: center; gap: 2px; font-size: 0 !important; }
+html body#home header nav > section:has(> a) > :not(a) { display: none !important; }
+html body#home header nav > section:has(> a) > a { font-size: 14px !important; font-weight: 500; padding: 5px 11px !important; border-radius: 5px; color: var(--muted) !important; }
+html body#home header nav > section:has(> a) > a:hover { color: var(--accent) !important; }
+html body#home main { width: 100%; display: flex; justify-content: center; margin: 0 !important; }
+html body#home main > section { width: 100%; max-width: 620px; margin: 22px 0 0 !important; }
+html body#home main > section > form { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; text-align: center !important; }
+html body#home main > section > form > div { margin: 0 0 14px !important; }
+html body#home main > section > form input[type=search] {
+  width: 100% !important; box-sizing: border-box; margin: 0 !important;
+  font-size: 17px !important; padding: 14px 16px 14px 46px !important; border-radius: 8px !important;
+  background: var(--surface) var(--icon-search-muted) 16px center / 18px no-repeat !important;
+}
+/* categories as one segmented control */
+html body#home main > section > form > div:has(.form-box) {
+  display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; margin: 0 auto 16px !important;
+  border: 1px solid var(--border-strong); border-radius: 7px; overflow: hidden; background: var(--surface);
+}
+html body#home main > section > form .form-box { display: contents !important; }
+html body#home main > section > form .form-box label {
+  position: relative; display: inline-flex; align-items: center; margin: 0; padding: 6px 14px; cursor: pointer; user-select: none;
+  color: var(--text) !important; border-left: 1px solid var(--border-strong); font-size: 13.5px; font-weight: 500; transition: background .15s, color .15s;
+}
+html body#home main > section > form .form-box:first-of-type label { border-left: 0; }
+html body#home main > section > form .form-box label:hover { background: var(--surface-2); color: var(--accent) !important; }
+html body#home main > section > form .form-box label:has(input:checked) { background: var(--accent) !important; color: var(--on-accent) !important; }
+html body#home main > section > form .form-box label[for=porn]:not(:has(input:checked)) { color: var(--muted) !important; }
+html body#home main > section > form > div:has(> input[type=submit]) { display: flex; justify-content: center; gap: 8px; }
+html body#home main > section > form input[type=submit] { margin: 0 !important; }
+html body#home main > section > form input[name=lucky] { background: transparent !important; color: var(--text) !important; border-color: var(--border-strong) !important; }
+html body#home main > section > form input[name=lucky]:hover { background: var(--surface) !important; border-color: var(--accent) !important; }
+html body#home .form-box label input[type=checkbox] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+html body#home .form-box label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ================================================================
+   PAGE FRAME
+   ================================================================ */
+html body h1 {
+  background: transparent !important; border: 0 !important; color: var(--text) !important; text-align: left !important;
+  font: 700 27px/1.25 var(--serif) !important; letter-spacing: -.01em;
+  margin: 30px auto 16px !important; padding: 0 20px !important; max-width: 1180px; box-sizing: border-box;
+}
+html body h1 label { font: inherit !important; }
+html body .browse { display: block !important; max-width: 1180px; margin: 0 auto 56px !important; padding: 0 20px !important; background: transparent !important; box-sizing: border-box; }
+html body .browse .col-center { width: 100% !important; max-width: 100% !important; flex: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+html body .browse center { display: block; margin: 18px 0 0; color: var(--muted); font-size: 13.5px; }   /* page selector */
+html body .browse center a { display: inline-block; padding: 2px 7px; border-radius: 4px; }
+html body .browse center a:hover { background: var(--accent-soft) !important; }
+
+/* ================================================================
+   SEARCH RESULTS — a real table
+   ================================================================ */
+/* filter bar (built by tpbx.js) */
+html body .tx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; }
+html body .tx-bar .tx-find {
+  width: 220px !important; padding: 6px 10px 6px 32px !important; font-size: 13.5px !important;
+  background: var(--surface) var(--icon-search-muted) 10px center / 14px no-repeat !important;
+}
+html body .tx-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+html body .tx-group { display: flex; gap: 2px; padding: 0 8px; border-left: 1px solid var(--border-strong); }
+html body .tx-group:first-child { border-left: 0; padding-left: 0; }
+html body .tx-chip {
+  all: unset; box-sizing: border-box; display: inline-flex; align-items: baseline; gap: 5px; cursor: pointer;
+  padding: 3px 8px; border-radius: 5px; font-size: 13px; font-weight: 500; color: var(--text); transition: background .12s, color .12s;
+}
+html body .tx-chip .tx-n { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+html body .tx-chip:hover { background: var(--accent-soft); color: var(--accent); }
+html body .tx-chip[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+html body .tx-chip[aria-pressed=true] .tx-n { color: inherit; opacity: .75; }
+html body .tx-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+html body .tx-right { margin-left: auto; display: flex; align-items: baseline; gap: 12px; font-size: 13px; color: var(--muted); }
+html body .tx-count { font-variant-numeric: tabular-nums; }
+html body .tx-adult { all: unset; cursor: pointer; color: var(--accent); font-size: 13px; }
+html body .tx-adult:hover { text-decoration: underline; }
+html body .tx-empty { margin: 8px 0 0; padding: 40px 0; text-align: center; color: var(--muted); font-size: 15px; border-top: 1px solid var(--border); }
+html body .tx-empty[hidden], html body ol#torrents[hidden] { display: none !important; }
+html body ol#torrents > li.tx-hide { display: none !important; }
+
+html body ol#torrents {
+  display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; list-style: none !important;
+  background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 6px !important; overflow: hidden;
+}
+html body ol#torrents > li { background: transparent !important; border-bottom: 1px solid var(--border) !important; }
+html body ol#torrents > li:last-child { border-bottom: 0 !important; }
+html body ol#torrents > li[style*="display: none"] { display: none !important; }
+html body ol#torrents > li > * {
+  display: block !important; width: auto !important; min-width: 0; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important; text-align: left !important;
+}
+html body ol#torrents > li::before, html body ol#torrents > li::after { display: none !important; content: none !important; }
+/*  Title 1999 [1080p][WEB][H.265]         |  1.4 GiB | 1 203 | 88 | 3 days | ⊂⊃
+    HD Movies · uploader ✓                  |          |       |    |        |      */
+html body ol#torrents > li {
+  display: grid !important; align-items: center; column-gap: 0;
+  grid-template-columns: auto auto minmax(0, 1fr) 92px 74px 64px 92px 52px;
+}
+html body ol#torrents > li:not(.list-header) {
+  grid-template-areas: "name name name size seed leech up dl" "type user . size seed leech up dl";
+  grid-template-rows: auto auto; grid-auto-rows: 0; row-gap: 3px; padding: 10px 6px 10px 16px !important;
+  transition: background .1s;
+}
+html body ol#torrents > li:not(.list-header):hover { background: var(--surface-2) !important; }
+html body ol#torrents > li > .item-name { grid-area: name; padding-right: 16px !important; }
+html body ol#torrents > li > .item-type { grid-area: type; }
+html body ol#torrents > li > .item-user { grid-area: user; }
+html body ol#torrents > li > .item-size { grid-area: size; }
+html body ol#torrents > li > .item-seed { grid-area: seed; }
+html body ol#torrents > li > .item-leech { grid-area: leech; }
+html body ol#torrents > li > .item-uploaded { grid-area: up; }
+html body ol#torrents > li:not(.list-header) > .item-icons { display: contents !important; font-size: 0 !important; line-height: 0 !important; }
+html body ol#torrents > li:not(.list-header) > .item-icons > a { grid-area: dl; justify-self: center; }
+html body ol#torrents > li > :is(.item-size, .item-seed, .item-leech, .item-uploaded) { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px !important; }
+
+/* title line */
+html body ol#torrents .item-name { overflow-wrap: anywhere; line-height: 1.35; }
+html body ol#torrents .item-name > a { color: var(--text) !important; font-size: 15px; font-weight: 600; }
+html body ol#torrents .item-name > a:hover { color: var(--accent) !important; }
+html body ol#torrents .item-name > a:visited .tx-title { color: var(--muted); }
+html body :is(ol#torrents, #description_container) .tx-year { margin-left: .45em; font-weight: 400; color: var(--muted); }
+html body :is(ol#torrents, #description_container) .tx-ep { margin-left: .5em; font-weight: 600; color: var(--accent); font-size: .9em; }
+html body .tx-tags { display: inline-flex; flex-wrap: wrap; gap: 3px; margin-left: 8px; vertical-align: 2px; }
+html body .tx-tag {
+  font: 600 10.5px/1 var(--sans); letter-spacing: .02em; padding: 3px 5px; border-radius: 3px;
+  color: var(--muted); border: 1px solid var(--border-strong); white-space: nowrap;
+}
+html body .tx-tag.tx-hi { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+html body .tx-tag.tx-note { font-weight: 500; }
+/* meta line */
+html body ol#torrents li:not(.list-header) > :is(.item-type, .item-user) { color: var(--muted) !important; font-size: 12.5px !important; white-space: nowrap; }
+html body ol#torrents li:not(.list-header) > :is(.item-type, .item-user) a { color: var(--muted) !important; }
+html body ol#torrents li:not(.list-header) > :is(.item-type, .item-user) a:hover { color: var(--accent) !important; }
+html body ol#torrents li:not(.list-header) > .item-type { font-size: 0 !important; }   /* "Video > HD Movies" → "HD Movies" */
+html body ol#torrents li:not(.list-header) > .item-type a:not(:last-of-type) { display: none; }
+html body ol#torrents li:not(.list-header) > .item-type a:last-of-type { font-size: 12.5px; }
+html body ol#torrents li:not(.list-header) > .item-user::before { content: "·"; margin: 0 7px; }
+html body .tx-badge {
+  display: inline-block; width: 13px; height: 13px; margin-left: 4px; vertical-align: -2px; cursor: help;
+  background: var(--accent); -webkit-mask: var(--mask-check) center / contain no-repeat; mask: var(--mask-check) center / contain no-repeat;
+}
+html body .tx-badge-helper { background: var(--muted); }
+/* numbers */
+html body ol#torrents li:not(.list-header) > .item-size { color: var(--text) !important; font-size: 13px; }
+html body ol#torrents li:not(.list-header) > .item-seed { color: var(--good) !important; font-weight: 700; font-size: 13.5px; }
+html body ol#torrents li:not(.list-header) > .item-leech { color: var(--muted) !important; font-size: 13px; }
+html body ol#torrents li:not(.list-header) > .item-uploaded { color: var(--muted) !important; font-size: 12.5px; }
+html body ol#torrents li:not(.list-header) > .item-uploaded[data-rel] > label { display: none; }
+html body ol#torrents li:not(.list-header) > .item-uploaded[data-rel]::after { content: attr(data-rel); }
+/* magnet: drawn icon instead of the red gif */
+html body ol#torrents li:not(.list-header) > .item-icons > a {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; transition: background .12s;
+}
+html body ol#torrents li:not(.list-header) > .item-icons > a img { display: none; }
+html body ol#torrents li:not(.list-header) > .item-icons > a::before {
+  content: ""; width: 17px; height: 17px; background: var(--muted);
+  -webkit-mask: var(--mask-magnet) center / contain no-repeat; mask: var(--mask-magnet) center / contain no-repeat;
+}
+html body ol#torrents li:not(.list-header) > .item-icons > a:hover { background: var(--accent) !important; }
+html body ol#torrents li:not(.list-header) > .item-icons > a:hover::before { background: var(--on-accent); }
+
+/* header row = the classic tan bar, and the column titles are the sort buttons */
+html body ol#torrents > li.list-header {
+  grid-template-areas: "name name name size seed leech up dl"; padding: 0 6px 0 16px !important;
+  background: var(--head-bg) !important; border-bottom: 1px solid var(--border-strong) !important;
+}
+html body ol#torrents > li.list-header > :is(.item-type, .item-user, .item-icons) { display: none !important; }
+html body ol#torrents > li.list-header label {
+  display: inline-block; padding: 8px 0; cursor: pointer; color: var(--head-text) !important;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; transition: color .12s;
+}
+html body ol#torrents > li.list-header label:hover { color: var(--accent) !important; }
+html body ol#torrents > li.list-header > .item-seed > label::after { content: "eders"; }     /* without tpbx.js: SE → Seeders */
+html.tx body ol#torrents > li.list-header > :is(.item-seed, .item-leech) > label::after { content: none; }
+
+/* ================================================================
+   BROWSE + TOP 100 — a directory index, not cards
+   ================================================================ */
+html body .browse dl.row { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 34px 44px; margin: 8px 0 20px !important; }
+html body .browse .category_list { display: contents !important; width: auto !important; }
+html body .browse .category_list > div { display: flex !important; flex-direction: column; width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+html body .browse .category_list :is(dt, dd) { margin: 0 !important; padding: 0 !important; float: none !important; width: auto !important; font-size: 0 !important; border: 0 !important; }
+html body .browse .category_list dd br { display: none; }
+html body .browse .category_list dt {
+  display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px !important; margin-bottom: 4px !important;
+  border-bottom: 2px solid var(--text) !important;
+}
+html body .browse .category_list dt b a,
+html body .browse .category_list dt > a:first-child { font: 700 21px/1.2 var(--serif) !important; color: var(--text) !important; }
+html body .browse .category_list dt b a:hover, html body .browse .category_list dt > a:first-child:hover { color: var(--accent) !important; }
+/* browse: two columns of plain links on dashed rules (old-TPB ledger feel) */
+html body .browse .category_list dd { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+html body .browse .category_list dd > a {
+  font-size: 14px; padding: 7px 0; color: var(--text) !important; border-bottom: 1px dashed var(--border-strong) !important; background: none !important;
+}
+html body .browse .category_list dd > a:hover { color: var(--accent) !important; }
+/* top 100: one column, "48h" on the right of each line */
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dd > a { margin: 0 !important; }
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dd > a:nth-of-type(odd) { flex: 1 1 calc(100% - 60px); min-width: 0; }
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dd > a:nth-of-type(even),
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dt > a,
+html body .browse .col-center > dl.row:has(~ dl.row) .category_list > a {
+  flex: none; width: 52px; box-sizing: border-box; text-align: right;
+  font-size: 12px !important; font-weight: 600; color: var(--muted) !important;
+}
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dt > a { width: auto; margin-left: auto; font-family: var(--sans) !important; }
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list :is(dd, dt) > a:hover,
+html body .browse .col-center > dl.row:has(~ dl.row) .category_list > a:hover { color: var(--accent) !important; }
+html body .browse .col-center:has(> dl.row ~ dl.row) .category_list dt > a::before,
+html body .browse .col-center > dl.row:has(~ dl.row) .category_list > a::before { content: "last "; font-weight: 400; }
+html body .browse .col-center > dl.row:has(~ dl.row) { display: block !important; margin: 0 0 28px !important; }
+html body .browse .col-center > dl.row:has(~ dl.row) .category_list {
+  display: flex !important; align-items: baseline; gap: 14px; font-size: 0 !important; padding: 12px 16px;
+  background: var(--head-bg); border-radius: 6px;
+}
+html body .browse .col-center > dl.row:has(~ dl.row) .category_list b a { font: 700 18px/1.2 var(--serif) !important; color: var(--head-text) !important; }
+html body .browse .col-center > dl.row:has(~ dl.row) .category_list > a { width: auto; color: var(--head-text) !important; }
+
+/* ================================================================
+   TORRENT PAGE — spec sheet
+   ================================================================ */
+html body:has(#description_container) main > h1 { display: none !important; }
+html body #description_container {
+  max-width: 980px; margin: 30px auto 56px !important; box-sizing: border-box; padding: 0 20px !important;
+  background: none !important; border: 0 !important; font-size: 14.5px !important;
+}
+html body #description_container :is(h2, #name) { border: 0 !important; text-decoration: none !important; }
+html body #description_container h2 {
+  background: transparent !important; color: var(--text) !important; font: 700 32px/1.2 var(--serif) !important;
+  margin: 0 !important; padding: 0 !important; letter-spacing: -.015em !important; overflow-wrap: anywhere;
+}
+html body #description_container h2 label { font: inherit !important; }
+html body #description_container h2 .tx-year { font-family: var(--serif); }
+html body #description_container h2 .tx-ep { font: 600 18px var(--sans); vertical-align: 4px; }
+html body .tx-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; }
+html body .tx-sub .tx-tags { margin: 0; }
+html body .tx-sub .tx-tag { font-size: 11.5px; padding: 4px 7px; }
+html body .tx-raw { font: 12px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+html body #metadata, html body #metadata * { background: transparent !important; }
+html body #metadata { display: flex !important; gap: 28px; margin: 24px 0 0; padding-top: 18px; border-top: 2px solid var(--text); }
+html body #metadata .col-meta { float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+html body #metadata #meta-right:not(:has(img:not([src*="/epv/"]))) { display: none !important; }
+html body #metadata #meta-right img { max-width: 170px; height: auto; border-radius: 4px; display: block; }
+/* details: two columns of label/value lines on dashed rules */
+html body #metadata #meta-left { flex: 1; display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 36px; align-content: start; }
+html body #metadata #meta-left > br { display: none; }
+html body #metadata #meta-left > label { display: contents !important; }
+html body #metadata #meta-left > div,
+html body #metadata #meta-left > label > div {
+  display: grid !important; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: 12px;
+  padding: 8px 0 !important; border-bottom: 1px dashed var(--border-strong) !important;
+}
+html body #metadata #meta-left > div:last-of-type { grid-column: 1 / -1; }
+html body #metadata #meta-left > div:last-of-type dd { font: 500 12.5px/1.4 var(--mono) !important; color: var(--muted) !important; user-select: all; }
+html body #metadata :is(dt, dd) { margin: 0 !important; padding: 0 !important; float: none !important; width: auto !important; clear: none !important; border: 0 !important; display: block !important; }
+html body #metadata dt { color: var(--muted) !important; font-size: 13px; font-weight: 500; }
+html body #metadata dd { color: var(--text) !important; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+html body #metadata dd a { font-weight: 600; }
+html body #metadata dd #s { color: var(--good) !important; }
+html body #metadata dd img { height: 12px; width: auto; vertical-align: middle; }
+html body #metadata #uld[data-rel]::after { content: " · " attr(data-rel); color: var(--muted); font-weight: 400; }
+/* one big "Get this torrent" button */
+html body #description_container .links { margin: 24px 0 !important; }
+html body #description_container .links ~ .links { display: none !important; }
+html body #description_container .links label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 0; }
+html body #description_container .links br { display: none; }
+html body #description_container .links a[href^="magnet:"] {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 !important; padding: 12px 22px !important; border-radius: 7px;
+  background: var(--accent) !important; color: var(--on-accent) !important; font-size: 0 !important; text-transform: none !important;
+  transition: background .15s;
+}
+html body #description_container .links a[href^="magnet:"]::after { content: "Get this torrent"; font-size: 15px; font-weight: 700; }
+html body #description_container .links a[href^="magnet:"]:hover { background: var(--accent-hover) !important; }
+html body #description_container .links a[href^="magnet:"] img { display: none; }
+html body #description_container .links a[href^="magnet:"]::before {
+  content: ""; width: 17px; height: 17px; background: var(--on-accent);
+  -webkit-mask: var(--mask-magnet) center / contain no-repeat; mask: var(--mask-magnet) center / contain no-repeat;
+}
+/* parsed description (tpbx.js) */
+html body .tx-desc { margin: 4px 0 0; }
+html body .tx-plot { margin: 0 0 22px; font: 400 17px/1.6 var(--serif); color: var(--text); max-width: 70ch; }
+html body .tx-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; margin: 0 0 24px; }
+html body .tx-facts > div, html body .tx-tech dl > div {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline;
+  padding: 7px 0; border-bottom: 1px dashed var(--border-strong);
+}
+html body #description_container :is(.tx-facts, .tx-tech) :is(dt, dd) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; width: auto !important; }
+html body #description_container :is(.tx-facts, .tx-tech) dt { color: var(--muted) !important; font-size: 13px; font-weight: 400 !important; }
+html body #description_container :is(.tx-facts, .tx-tech) dd { color: var(--text) !important; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+html body .tx-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px; margin: 0 0 24px; }
+html body .tx-tech h4 {
+  margin: 0 0 2px; padding-bottom: 6px; border-bottom: 2px solid var(--text);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text);
+}
+html body .tx-tech dl { margin: 0; }
+html body .tx-tech dl > div { grid-template-columns: 82px minmax(0, 1fr); }
+html body .tx-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+html body .tx-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 5px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border-strong) !important; color: var(--text) !important; transition: border-color .12s, color .12s;
+}
+html body .tx-link::after {
+  content: ""; width: 11px; height: 11px; background: var(--muted);
+  -webkit-mask: var(--mask-ext) center / contain no-repeat; mask: var(--mask-ext) center / contain no-repeat;
+}
+html body .tx-link:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+html body .tx-link.tx-imdb { background: #f5c518 !important; border-color: #f5c518 !important; color: #111 !important; font-weight: 800; }
+html body .tx-link.tx-imdb::after { background: #111; }
+html body .tx-notes { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; max-width: 75ch; }
+html body .tx-full { margin: 0 0 8px; }
+html body .tx-full > summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 13px; font-weight: 600; padding: 4px 0;
+}
+html body .tx-full > summary::-webkit-details-marker { display: none; }
+html body .tx-full > summary::before { content: "▸"; transition: transform .15s; }
+html body .tx-full[open] > summary::before { transform: rotate(90deg); }
+html body .tx-full > summary:hover { color: var(--accent); }
+html body .text-box {
+  margin: 14px 0 0 !important; background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important;
+  border-radius: 6px !important; padding: 14px 16px !important; overflow: auto; max-height: 420px;
+  font: 12.5px/1.55 var(--mono) !important;
+}
+html body .text-box * { background: transparent !important; color: inherit !important; font: inherit !important; }
+html body #filelist { margin-top: 18px !important; }
+html body #filelist ol { margin: 0 !important; padding: 0 !important; list-style: none; }
+html body #filelist li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0 !important; border-bottom: 1px dashed var(--border); }
+html body #filelist li:last-child { border-bottom: 0; }
+html body #filelist .file-size { float: none !important; color: var(--muted) !important; white-space: nowrap; }
+html body #comments_container { max-width: 980px; margin: 0 auto 48px !important; padding: 0 20px; box-sizing: border-box; }
+html body #comments_container .comment-meta { color: var(--muted) !important; }
+html body #comments_container .comment-text { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px !important; font: 13px/1.5 var(--sans) !important; }
+
+/* ================================================================
+   NARROW SCREENS
+   ================================================================ */
+@media (max-width: 900px) {
+  html body header.row:has(form) > .col-center > nav > a:first-of-type { display: none !important; }
+  html body ol#torrents > li { grid-template-columns: auto auto minmax(0, 1fr) 80px 64px 56px 0 48px; }
+  html body ol#torrents > li > .item-uploaded { display: none !important; }
+}
+@media (max-width: 760px) {
+  html body header.row:has(form) { flex-wrap: wrap; padding: 8px 12px !important; }
+  html body header.row:has(form) > .col-center { flex-wrap: wrap; row-gap: 8px; }
+  html body header.row:has(form) > .col-center > form { order: 5; flex-basis: 100%; max-width: none; margin: 0 !important; }
+  html body h1 { font-size: 22px !important; padding: 0 12px !important; }
+  html body .browse { padding: 0 12px !important; }
+  html body .tx-bar .tx-find { width: 100% !important; }
+  html body .tx-right { margin-left: 0; }
+  html body ol#torrents > li { grid-template-columns: auto auto minmax(0, 1fr) 72px 52px 44px; }
+  html body ol#torrents > li:not(.list-header) { grid-template-areas: "name name name name name dl" "size seed leech . . dl"; padding: 10px 4px 10px 12px !important; }
+  html body ol#torrents > li.list-header { display: none !important; }
+  html body ol#torrents li:not(.list-header) > :is(.item-type, .item-user) { display: none !important; }
+  html body ol#torrents > li > :is(.item-size, .item-seed, .item-leech) { text-align: left !important; padding-left: 0 !important; }
+  html body ol#torrents li:not(.list-header) > .item-seed::after { content: " seeds"; font-weight: 400; }
+  html body .browse .category_list dd { grid-template-columns: 1fr; }
+  html body #description_container { padding: 0 12px !important; }
+  html body #description_container h2 { font-size: 24px !important; }
+  html body #metadata, html body #metadata #meta-left, html body .tx-facts { display: block !important; }
+}
+
+/* ================================================================
+   THEME TOGGLE (sun = go light, moon = go dark)
+   ================================================================ */
+html body .tx-theme {
+  all: unset; box-sizing: border-box; order: 4; flex: none; display: grid; place-items: center; cursor: pointer;
+  width: 34px; height: 34px; margin-left: 6px; border-radius: 6px; transition: background .15s;
+}
+html body .tx-theme::before {
+  content: ""; width: 18px; height: 18px; background: var(--bar-muted); transition: background .15s;
+  -webkit-mask: var(--mask-moon) center / contain no-repeat; mask: var(--mask-moon) center / contain no-repeat;
+}
+html body .tx-theme[data-mode=dark]::before { -webkit-mask-image: var(--mask-sun); mask-image: var(--mask-sun); }
+html body .tx-theme:hover { background: rgba(255, 240, 220, .08); }
+html body .tx-theme:hover::before { background: var(--bar-text); }
+html body .tx-theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html body .tx-theme.tx-theme-float { position: fixed; top: 16px; right: 18px; z-index: 60; }
+html body .tx-theme.tx-theme-float::before { background: var(--muted); }
+html body .tx-theme.tx-theme-float:hover { background: var(--surface-2); }
+html body .tx-theme.tx-theme-float:hover::before { background: var(--accent); }
+:root {
+  --mask-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z'/%3E%3C/svg%3E");
+  --mask-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.2' fill='black'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'/%3E%3C/svg%3E");
+}
